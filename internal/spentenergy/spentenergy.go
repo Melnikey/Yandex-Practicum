@@ -14,6 +14,15 @@ const (
 )
 
 func WalkingSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
+	if steps <= 0 {
+        return 0, fmt.Errorf("количество шагов должно быть больше нуля")
+    }
+    if weight <= 0 {
+        return 0, fmt.Errorf("вес должен быть больше нуля")
+    }
+    if height <= 0 {
+        return 0, fmt.Errorf("рост должен быть больше нуля")
+    }
 	if duration <= 0 {
     fmt.Println("Неверное время")
     return 0, fmt.Errorf("продолжительность не может быть отрицательной или нулевой")
@@ -23,6 +32,15 @@ func WalkingSpentCalories(steps int, weight, height float64, duration time.Durat
 }
 
 func RunningSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
+	if steps <= 0 {
+        return 0, fmt.Errorf("количество шагов должно быть больше нуля")
+    }
+    if weight <= 0 {
+        return 0, fmt.Errorf("вес должен быть больше нуля")
+    }
+    if height <= 0 {
+        return 0, fmt.Errorf("рост должен быть больше нуля")
+    }
 	if duration <= 0 {
     fmt.Println("Неверное время")
     return 0, fmt.Errorf("продолжительность не может быть отрицательной или нулевой")

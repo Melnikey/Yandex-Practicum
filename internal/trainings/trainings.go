@@ -17,7 +17,7 @@ type Training struct {
 func (t *Training) Parse(datastring string) (err error) {
 	sliceData := strings.Split(datastring, ",")
 	if len(sliceData) != 3 {
-		return err
+		return fmt.Errorf("неверное количество параметров")
 	}
 	t.Steps, err = strconv.Atoi(sliceData[0])
     if err != nil {
@@ -28,7 +28,13 @@ func (t *Training) Parse(datastring string) (err error) {
 	if err != nil {
     return err
 	}
-	return nil
+    if t.Duration <= 0 {
+		return fmt.Errorf("некореектно указано время")
+	}
+    if t.Steps <= 0 {
+		return fmt.Errorf("неверное количество шагов")
+	}
+	return err
 }
 
 func (t Training) ActionInfo() (string, error) {
@@ -50,7 +56,7 @@ func (t Training) ActionInfo() (string, error) {
             return "", err
         }
     default:
-        return "неизвестный тип тренировки", fmt.Errorf("неизвестный тип тренировки: %s", t.TrainingType)
+        return "", fmt.Errorf("неизвестный тип тренировки: %s", t.TrainingType)
     }
 
     return fmt.Sprintf("Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f\n", 
